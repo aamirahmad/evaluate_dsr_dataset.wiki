@@ -9,7 +9,7 @@ Welcome to the evaluate_dsr_dataset wiki!
 
 * Step 4: In another terminal run the package (of course, after compiling :-)) as follows. Execute 'rosrun evaluate_dsr_dataset evaluate_dsr_dataset /path/to/Dataset1_GTImages/Right/' . In this command, the last argument is the path to the GT images which you have downloaded and saved somewhere in your computer. Note that you don't forget the last '/' in the path. It is very important!
 
-*Step 5: If all the steps go well, you should be able to see a gtk window with the robot and person from the dataset you chose to run (Dataset_1 or Dataset_2) and overlaid cylinders for the GT poses of robot, person and the estimated person pose. Furthermore the error is calculated and published in realtime and then the full dataset's mean error and so on is calculated at the end.  
+*Step 5: If all the steps go well, you should be able to see a gtk window with the robot and person from the dataset you chose to run (Dataset_1 or Dataset_2) and overlaid cylinders for the GT poses of robot, person and the estimated person pose. Furthermore the error in the person's estimated position is calculated and published on the topic "errorPerson_inMBOTref" in realtime and then the full dataset's mean/RMS/RMSD error and so on is calculated at the end.  
 
 
 
