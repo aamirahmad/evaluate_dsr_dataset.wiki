@@ -11,6 +11,7 @@ Welcome to the evaluate_dsr_dataset wiki!
 
 *Step 5: If all the steps go well, you should be able to see a gtk window with the robot and person from the dataset you chose to run (Dataset_1 or Dataset_2) and overlaid cylinders for the GT poses of robot, person and the estimated person pose. Furthermore the error in the person's estimated position is calculated and published on the topic "errorPerson_inMBOTref" in realtime and then the full dataset's mean/RMS/RMSD error and so on is calculated at the end.  
 
+Important note: if your estimator (as mentioned in step 2 above) is absent, evaluate_dsr_dataset will still work and simply overlay the GT poses and positions of the robot and the person but not publish the error w.r.t. the GT (as there is nothing to evaluate!)
 
 
 
