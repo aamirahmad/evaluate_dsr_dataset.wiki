@@ -1,5 +1,16 @@
 Welcome to the evaluate_dsr_dataset wiki!
 
 ==How to use this package - A step by step guide.==
-* Step 1
+* Step 1: Make sure you have all the necessary dataset files and archives downloaded on the computer where you will run this package. The datasets can be downloaded from: http://datasets.isr.ist.utl.pt/lrmdataset/PersonTrackingDataset/ . To use evaluate_dsr_dataset it is essential that you have all the folders and files available in the aforementioned link because you will first need the data from the robot to implement your perception algorithm (for which you can use the package read_dsr_dataset or make your own) and then you will need the ground truth (GT) data and GT images to perform the overlaying and benchmarking (estimating realtime error with respect to GT) using evaluate_dsr_dataset.
+
+* Step 2: Make sure that you have implemented your own estimator (for robot localization, mapping or person detection and tracking or both) using either the package read_dsr_dataset (https://github.com/aamirahmad/read_dsr_dataset) or something else of your own. However, please check twice that from that estimator you are publishing the robot and person estimates using the ROS message MBOTpersonGTData.msg that can be found in the read_dsr_dataset package. This is essential because evaluate_dsr_dataset expects this and will work only if the messages checksum coincide.
+
+* Step 3: With the above 2 steps, most of the difficult and time consuming part is nearly over! Now open a terminal screen and run the GT rosbags as follows. Execute 'rosbag play -l /path/to/GTrosbags/GT_Dataset_1.bag' or similar for the second dataset. Of course, /path/to/GTrosbags is where you have downloaded and saved these rosbags.
+
+* Step 4: In another terminal run the package (of course, after compiling :-)) as follows. Execute 'rosrun evaluate_dsr_dataset evaluate_dsr_dataset /path/to/Dataset1_GTImages/Right/' . In this command, the last argument is the path to the GT images which you have downloaded and saved somewhere in your computer. Note that you don't forget the last '/' in the path. It is very important!
+
+*Step 5: If all the steps go well, you should be able to see a gtk window with the robot and person from the dataset you chose to run (Dataset_1 or Dataset_2) and overlaid cylinders for the GT poses of robot, person and the estimated person pose. Furthermore the error is calculated and published in realtime and then the full dataset's mean error and so on is calculated at the end.  
+
+
+
 
